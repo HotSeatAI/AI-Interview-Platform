@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { generateInterview, getInterviewRounds } from "../../api/interviewApi";
@@ -30,7 +30,7 @@ function InterviewGeneratorForm() {
   const [selectedRound, setSelectedRound] = useState("");
   const [roundsLoading, setRoundsLoading] = useState(false);
 
-  const fetchResumes = async () => {
+  const fetchResumes = useCallback(async () => {
     try {
       const data = await getResumes(token);
       setResumes(data);
@@ -39,7 +39,7 @@ function InterviewGeneratorForm() {
       setError("Failed to load resumes.");
       return [];
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     const loadInitialResumes = async () => {
@@ -56,7 +56,7 @@ function InterviewGeneratorForm() {
     };
 
     loadInitialResumes();
-  }, [token]);
+  }, [fetchResumes]);
 
   useEffect(() => {
     const role = formData.role.trim();

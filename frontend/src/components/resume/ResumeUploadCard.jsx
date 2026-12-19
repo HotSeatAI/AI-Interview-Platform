@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FaTrash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -51,9 +51,8 @@ function ResumeUploadCard() {
     resetAnalysis,
   } = useResumeAnalysis();
 
-  const loadResumes = async () => {
+  const loadResumes = useCallback(async () => {
     try {
-      setFetchingResumes(true);
       const data = await getResumes(token);
       setResumes(data);
     } catch {
@@ -61,11 +60,15 @@ function ResumeUploadCard() {
     } finally {
       setFetchingResumes(false);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
-    loadResumes();
-  }, [token]);
+    const load = async () => {
+      await loadResumes();
+    };
+
+    load();
+  }, [loadResumes]);
 
   const handleFileChange = (event) => {
     const file = event.target.files[0];

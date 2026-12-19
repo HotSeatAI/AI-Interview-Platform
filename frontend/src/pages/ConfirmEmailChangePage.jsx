@@ -15,17 +15,15 @@ function ConfirmEmailChangePage() {
   const navigate = useNavigate();
   const { logout } = useAuth();
 
-  const [status, setStatus] = useState("loading");
-  const [message, setMessage] = useState("");
+  const token = searchParams.get("token");
+
+  const [status, setStatus] = useState(token ? "loading" : "error");
+  const [message, setMessage] = useState(
+    token ? "" : "Invalid confirmation link."
+  );
 
   useEffect(() => {
-    const token = searchParams.get("token");
-
-    if (!token) {
-      setStatus("error");
-      setMessage("Invalid confirmation link.");
-      return;
-    }
+    if (!token) return;
 
     async function confirm() {
       try {
@@ -49,7 +47,7 @@ function ConfirmEmailChangePage() {
 
     confirm();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }, [token]);
 
   return (
     <div className="verify-page">

@@ -10,7 +10,12 @@ function VoiceInput({
 
   const shouldContinueRef = useRef(false);
 
-  const [supported, setSupported] = useState(false);
+  const [supported] = useState(() =>
+    Boolean(
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition
+    )
+  );
   const [isListening, setIsListening] = useState(false);
   const [hasStartedOnce, setHasStartedOnce] = useState(false);
 
@@ -19,12 +24,7 @@ function VoiceInput({
       window.SpeechRecognition ||
       window.webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-      setSupported(false);
-      return;
-    }
-
-    setSupported(true);
+    if (!SpeechRecognition) return;
 
     const recognition = new SpeechRecognition();
 

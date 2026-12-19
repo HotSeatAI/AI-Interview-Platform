@@ -101,7 +101,7 @@ export function AuthProvider({ children }) {
         const currentUser = await getMe(savedToken);
         setAuthToken(savedToken);
         setUser(currentUser);
-      } catch (error) {
+      } catch {
         removeToken();
         setAuthToken(null);
         setUser(null);

@@ -8,18 +8,16 @@ function VerifyEmailPage() {
 
   const [searchParams] = useSearchParams();
 
-  const [status, setStatus] = useState("loading");
+  const token = searchParams.get("token");
 
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState(token ? "loading" : "error");
+
+  const [message, setMessage] = useState(
+    token ? "" : "Invalid verification link."
+  );
 
   useEffect(() => {
-    const token = searchParams.get("token");
-
-    if (!token) {
-      setStatus("error");
-      setMessage("Invalid verification link.");
-      return;
-    }
+    if (!token) return;
 
     async function verifyEmail() {
       try {
@@ -41,7 +39,7 @@ function VerifyEmailPage() {
 
     verifyEmail();
 
-  }, [searchParams]);
+  }, [token]);
 
   return (
     <div className="verify-page">
