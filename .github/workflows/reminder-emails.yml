@@ -1,10 +1,10 @@
 name: Reminder Emails
 
 on:
+  # Manual trigger only. The daily schedule (30 3 * * * = 9:00 AM IST)
+  # was removed to stop recurring sends; re-add the `schedule:` block to
+  # resume them.
   workflow_dispatch: {}
-  # Daily at 3:30 UTC = 9:00 AM IST.
-  schedule:
-    - cron: '30 3 * * *'
 
 jobs:
   send-reminders:
